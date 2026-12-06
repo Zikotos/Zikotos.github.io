@@ -107,7 +107,9 @@ spotify();setInterval(spotify,10000);
   .hero{background:linear-gradient(120deg,#5b52e8,#1a1740 75%,#0d0c1f);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
   .hero b{display:block;font-size:34px}
   .hero .art{width:110px;margin:0;flex:none}
-  .wrapx{position:relative}.tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}.go[hidden]{display:none}.tiles>div{flex:none;width:160px;min-width:0;scroll-snap-align:start}.go{position:absolute;top:60px;width:38px;height:38px;border-radius:50%;background:#000c;border:1px solid #666;color:#fff;font-size:22px;cursor:pointer;z-index:2}.go.l{left:-10px}.go.r{right:-10px}.ini{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;border-radius:50%!important}
+  .wrapx{position:relative}.tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}.go[hidden]{display:none}.tiles>div{flex:none;width:160px;min-width:0;scroll-snap-align:start}.go{position:absolute;top:92px;transform:translateY(-50%);width:44px;height:44px;border-radius:14px;background:#0a0a0ccc;backdrop-filter:blur(8px);border:1px solid #ffffff40;color:#fff;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 6px 18px #0009;transition:transform .2s,background .2s,border-color .2s}
+  .go svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .go:hover{background:#5b52e8;border-color:#a9a6ff;transform:translateY(-50%) scale(1.1)}.go.l{left:-6px}.go.r{right:-6px}.ini{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;border-radius:50%!important}
   .art{aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,#444,#5b52e8) center/cover;margin-bottom:6px}
   small{color:#aaa}
   .row{background:#0a0a0cb0;display:flex;align-items:center;gap:14px;border:1px solid #333;border-radius:12px;padding:10px 14px;margin-bottom:8px}
@@ -160,7 +162,7 @@ spotify();setInterval(spotify,10000);
   <h2>Minutes listened</h2>
   <div class="row" style="background:linear-gradient(120deg,#5b52e8,#1a1740 75%,#0d0c1f);border:0"><b style="font-size:30px">17,054</b><span>minutes listened</span></div>
   <h2>Top songs</h2>
-  <div class="wrapx"><button class="go l" id="gl" aria-label="Previous">‹</button><div class="tiles" id="tops"></div><button class="go r" id="gr" aria-label="Next">›</button></div>
+  <div class="wrapx"><button class="go l" id="gl" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tiles" id="tops"></div><button class="go r" id="gr" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <h2>My top lists</h2>
   <div class="pick"><button data-k="playlists" class="on">Playlists</button><button data-k="artists">Artists</button></div>
   <div id="list"></div>
@@ -292,6 +294,7 @@ list('playlists');
 function tab(){
   const m=location.hash==='#music';
   $m('music').hidden=!m;document.querySelector('main.card').hidden=m;
+  if(m){arrows();requestAnimationFrame(arrows);setTimeout(arrows,400);setTimeout(arrows,1200)}
   const shown=m?$m('music'):document.querySelector('main.card');
   shown.classList.remove('enter');void shown.offsetWidth;shown.classList.add('enter');
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.hash===(m?'#music':'#home')));
