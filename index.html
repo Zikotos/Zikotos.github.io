@@ -138,7 +138,7 @@ spotify();setInterval(spotify,10000);
   .row.link{color:inherit;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
   .row.link:hover,.row.link:focus-visible{background:#26262b;border-color:#777;transform:translateY(-1px)}
   .row.link:hover b,.row.link:focus-visible b{text-decoration:underline}
-  .go2{opacity:0;transition:opacity .2s;font-size:18px;color:#ddd}
+  .go2{opacity:0;transition:opacity .2s;font-size:18px;color:#ddd;width:20px;flex:none;text-align:center}
   .row.link:hover .go2,.row.link:focus-visible .go2{opacity:1}
   .sheet{position:fixed;inset:0;z-index:50;background:#000e;backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
   .sheet[hidden]{display:none}
@@ -309,7 +309,7 @@ async function hiRes(x,a){
 function list(k){
   $m('list').replaceChildren(...lists[k].map((x,i)=>{const r=el('a','row link'),t=el('div','t');if(x.priv){r.setAttribute('role','button');r.tabIndex=0;r.onclick=e=>{e.preventDefault();toast('This playlist is private')};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toast('This playlist is private')}}}else{r.href=x.url||(x.id?'https://open.spotify.com/artist/'+x.id:'https://open.spotify.com/search/'+encodeURIComponent(x.name));r.target='_blank';r.rel='noopener'}t.append(el('b','',x.name));const a=art(x.img);if(k==='artists'){a.classList.add('ini');if(!x.img)a.textContent=x.name.split(' ').map(w=>w[0]).join('').slice(0,2)}r.append(el('span','',i+1),a,t);
     if(k==='playlists'||x.plays){const n=el('div','nums');n.append(el('b','',(x.plays||'–')+' plays'),el('small','',x.time?x.time+' min / month':'this month'));r.append(n)}
-    if(!x.priv)r.append(el('span','go2','↗'));
+    const g=el('span','go2','↗');if(x.priv)g.style.visibility='hidden';r.append(g);
     return r}));
   document.querySelectorAll('.pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
 }
