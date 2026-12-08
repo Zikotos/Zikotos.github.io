@@ -84,7 +84,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(data:im
   <div class="pic" role="img" aria-label="Vampire avatar" style="width:150px;height:150px;margin:auto"></div>
   <h1 class="glow">Vαɱριɾҽ</h1>
   <div class="now">
-    <div class="pic" style="flex:none;width:80px;height:80px"></div>
+    <div id="dav" style="position:relative;flex:none;width:80px;height:80px;margin:6px">
+      <div class="pic" style="width:80px;height:80px"></div>
+      <img id="dpic" alt="" width="80" height="80" style="position:absolute;inset:0;border-radius:50%;object-fit:cover" hidden>
+      <img id="ddeco" alt="" style="position:absolute;left:-12%;top:-12%;width:124%;height:124%;pointer-events:none" hidden>
+      <span id="dst" title="offline" style="position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;background:#80848e;border:4px solid #1d1d21;display:flex;align-items:center;justify-content:center"></span>
+    </div>
     <div style="min-width:0"><b>vk_ziko</b><small id="song">Not listening right now</small><small id="artist"></small></div>
     <img id="art" alt="Album cover" width="80" height="80" style="border-radius:10px" hidden>
   </div>
@@ -94,12 +99,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(data:im
 
 <script>
 // Live Spotify track, read from your Discord status through Lanyard
+// Discord avatar, avatar decoration and status, also from Lanyard
+const STATUS={online:['#23a55a','online',''],idle:['#f0b232','idle','<svg width="16" height="16" viewBox="0 0 16 16"><path d="M9 2a6 6 0 1 0 5 9 5 5 0 0 1-5-9z" fill="#1d1d21"/></svg>'],dnd:['#f23f43','do not disturb','<svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="6.5" width="10" height="3" rx="1.5" fill="#1d1d21"/></svg>'],offline:['#80848e','offline','<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="#1d1d21"/></svg>']};
+function discord(d){
+  const q=id=>document.getElementById(id),u=d.discord_user||{};
+  const pic=q('dpic'),deco=q('ddeco'),st=q('dst');
+  if(u.id&&u.avatar){
+    const url='https://cdn.discordapp.com/avatars/'+u.id+'/'+u.avatar+(u.avatar.startsWith('a_')?'.gif':'.png')+'?size=256';
+    if(pic.src!==url){pic.onload=()=>{pic.hidden=false};pic.onerror=()=>{pic.hidden=true};pic.src=url}
+  }
+  const a=u.avatar_decoration_data&&u.avatar_decoration_data.asset;
+  if(a){
+    const url='https://cdn.discordapp.com/avatar-decoration-presets/'+a+'.png?size=240&passthrough=true';
+    if(deco.src!==url){deco.onload=()=>{deco.hidden=false};deco.onerror=()=>{deco.hidden=true};deco.src=url}
+  }else{deco.hidden=true;deco.removeAttribute('src')}
+  const k=STATUS[d.discord_status]||STATUS.offline;
+  st.style.background=k[0];st.title=k[1];st.innerHTML=k[2];
+}
 async function spotify(){
   const q=id=>document.getElementById(id);
   try{
     const r=await fetch('https://api.lanyard.rest/v1/users/1218263356935241869');
     const j=await r.json();
     if(!j.success)throw 0;
+    discord(j.data);
     const s=j.data.listening_to_spotify?j.data.spotify:null;
     q('song').textContent=s?'Listening to '+s.song:'Not listening right now';
     q('artist').textContent=s?'by '+s.artist:'';
