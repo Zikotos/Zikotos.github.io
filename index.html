@@ -486,6 +486,35 @@ body{padding-top:clamp(12px,4.5vh,70px)}
 
 /* ===== Avatar: even black ring all around, no offset shadow (it made the picture look shifted left) ===== */
 .pic{box-shadow:none;background-position:center;background-size:cover}
+
+/* ===== Phone only (desktop is untouched) ===== */
+@media (max-width:700px){
+  /* Home may scroll when the content is taller than the screen */
+  html[data-tab="home"],html[data-tab="home"] body{overflow-y:auto!important;height:auto!important;min-height:100dvh}
+  html[data-tab="home"] body{padding-bottom:28px}
+  /* music button: bottom-right corner, never over the tab bar; volume slider hidden (use the phone's volume) */
+  #bgm{top:auto;left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #bmute{width:44px;height:44px;border-radius:13px}
+  #bmute svg{width:24px;height:24px}
+  #bgm .vw{display:none}
+  /* now playing card stacks instead of squeezing the text */
+  .now{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 14px;width:100%}
+  .now>div:nth-child(2){width:100%}
+  #art{width:96px;height:96px}
+  /* all five social icons on one row */
+  .links{gap:8px!important}
+  body[data-tab="home"] .links a{width:48px;height:48px}
+  body[data-tab="home"] .links a svg{width:26px;height:26px}
+  /* top lists: title on the first line, numbers on the second */
+  #music,#projects{padding:18px}
+  .row{flex-wrap:wrap;gap:8px 12px}
+  .row>span:first-child{display:none}
+  .row .go2{display:none}
+  .row .nums{flex:1 0 100%;text-align:left;font-size:13px}
+  .row .nums b{font-size:14px}
+  .row .nums small{display:inline;margin-left:8px;font-size:12px}
+  .proj .ph{flex-wrap:wrap;gap:2px 12px}
+}
 </style>
 </body>
 </html>
