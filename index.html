@@ -319,7 +319,7 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
   const draw=()=>{$m('bx').style.display=muted?'':'none';$m('bwaves').style.display=muted?'none':'';vol.style.setProperty('--p',vol.value+'%')};
   const apply=()=>{if(!ready)return;pl.setVolume(+vol.value);muted?pl.mute():pl.unMute()};
   window.onYouTubeIframeAPIReady=function(){
-    pl=new YT.Player('ytp',{height:'1',width:'1',videoId:'vldYYjCQ7jc',playerVars:{controls:0,loop:1,playlist:'vldYYjCQ7jc',playsinline:1},
+    pl=new YT.Player('ytp',{height:'1',width:'1',videoId:'F43xVxjlT6E',playerVars:{controls:0,loop:1,playlist:'F43xVxjlT6E',playsinline:1},
       events:{onReady:()=>{ready=true;apply();box.hidden=false;draw()},onStateChange:e=>{if(e.data===1)started=true}}});
   };
   const go=()=>{if(!ready||started)return;apply();pl.playVideo()};
