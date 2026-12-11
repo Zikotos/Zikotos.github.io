@@ -76,7 +76,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(data:im
 <body data-tab="home">
 <div id="bgm" hidden>
   <button id="bmute" aria-label="Mute or unmute music" title="Mute / unmute"><svg id="bico" viewBox="0 0 24 24"><path class="sp" d="M4 9v6h4l5 4V5L8 9z"/><g id="bwaves"><path d="M16 9a4.5 4.5 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></g><g id="bx" style="display:none"><path d="M16.5 9.5l5 5"/><path d="M21.5 9.5l-5 5"/></g></svg></button>
-  <div class="vw"><input id="bvol" type="range" min="0" max="100" value="35" aria-label="Volume"></div>
+  <div class="vw"><input id="bvol" type="range" min="0" max="100" value="30" autocomplete="off" aria-label="Volume"></div>
 </div>
 <div id="ytp"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -317,7 +317,6 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
   const box=$m('bgm'),mute=$m('bmute'),vol=$m('bvol');let pl=null,ready=false,muted=false,started=false,asked=false,k=0;
   // Background song: WILLOW - Wait a Minute!  (same song, several uploads: if one refuses to play, the next is tried)
   const SONG=['PiDu1NicbPs','EAXlaS0ufbY','a4fHmPEQH04','l1idjgrYu9Q'];
-  try{const v=localStorage.getItem('vol');if(v!==null)vol.value=v;muted=localStorage.getItem('muted')==='1'}catch(e){}
   const draw=()=>{$m('bx').style.display=muted?'':'none';$m('bwaves').style.display=muted?'none':'';vol.style.setProperty('--p',vol.value+'%')};
   const apply=()=>{if(!ready)return;pl.setVolume(+vol.value);muted?pl.mute():pl.unMute()};
   window.onYouTubeIframeAPIReady=function(){
@@ -327,8 +326,8 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
   };
   const go=()=>{if(!ready||started)return;asked=true;apply();pl.playVideo()};
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
-  mute.onclick=()=>{muted=!muted;if(muted&&!vol.value)vol.value=35;apply();draw();try{localStorage.setItem('muted',muted?'1':'0')}catch(e){}};
-  vol.oninput=()=>{if(muted&&+vol.value>0){muted=false;try{localStorage.setItem('muted','0')}catch(e){}}apply();draw();try{localStorage.setItem('vol',vol.value)}catch(e){}};
+  mute.onclick=()=>{muted=!muted;if(muted&&!vol.value)vol.value=30;apply();draw();};
+  vol.oninput=()=>{if(muted&&+vol.value>0){muted=false;}apply();draw();};
   draw();
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.async=true;sc.onerror=()=>{box.hidden=true};document.head.append(sc);
 })();
