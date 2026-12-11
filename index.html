@@ -85,6 +85,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(data:im
   <div class="pic" role="img" aria-label="Vampire avatar" style="width:150px;height:150px;margin:auto"></div>
   <h1 class="glow">Vαɱριɾҽ</h1>
   <div class="now" id="now">
+    <div class="nrow">
     <div id="dav" style="position:relative;flex:none;width:80px;height:80px;margin:6px">
       <div class="pic" style="width:80px;height:80px"></div>
       <img id="dpic" alt="" width="80" height="80" style="position:absolute;inset:0;border-radius:50%;object-fit:cover" hidden>
@@ -93,6 +94,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(data:im
     </div>
     <div style="min-width:0"><b>vk_ziko</b><small id="song">Not listening right now</small><small id="artist"></small></div>
     <img id="art" alt="Album cover" width="80" height="80" style="border-radius:10px" hidden>
+    </div>
+    <div class="prog" id="prog" hidden><span id="pnow">0:00</span><div class="track"><div id="pfill"></div></div><span id="pend">0:00</span></div>
   </div>
   <div class="links" style="gap:18px;filter:drop-shadow(0 0 8px #fff9)"><a href="https://instagram.com/vk_zak/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="42" height="42" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388 5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552 1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388 5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912.056-1.28.07-1.69.063-4.948-.006-3.258-.02-3.667-.081-4.947-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123 5.86 5.86 0 0 0-2.128-1.38C19.074.322 18.202.12 16.924.066 15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895 3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228-.06-1.264-.072-1.644-.08-4.848-.006-3.204.006-3.583.061-4.848.05-1.169.246-1.805.408-2.228.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417 1.265-.06 1.644-.072 4.848-.08 3.203-.006 3.583.006 4.85.062 1.168.05 1.804.244 2.227.408.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227.06 1.265.074 1.645.08 4.848.005 3.203-.006 3.583-.061 4.848-.051 1.17-.245 1.805-.408 2.23-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442 1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024 6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16 4 4 0 0 1 8 12.008"/></svg></a><a href="https://github.com/Zikotos" target="_blank" rel="noopener" aria-label="GitHub"><svg width="42" height="42" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.roblox.com/users/7588022514/profile" target="_blank" rel="noopener" aria-label="Roblox"><svg width="42" height="42" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg></a><a href="https://discord.com/users/1218263356935241869" target="_blank" rel="noopener" aria-label="Discord"><svg width="42" height="42" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0 13 13 0 0 0-.617-1.25.08.08 0 0 0-.079-.037A19.7 19.7 0 0 0 3.677 4.37a.1.1 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.08.08 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13 13 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10 10 0 0 0 .372-.292.07.07 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.07.07 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.028 19.8 19.8 0 0 0 6.002-3.03.08.08 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03M8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418m7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418"/></svg></a><a href="https://open.spotify.com/user/31jkjpgc6ouvyqktgsc6njjyriru" target="_blank" rel="noopener" aria-label="Spotify"><svg width="42" height="42" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0m5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02m1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6s.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2m.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3"/></svg></a></div>
   <small class="credit">Avatar art is not mine. All credit to the original artist.</small>
@@ -118,9 +121,19 @@ function discord(d){
   st.style.background=k[0];st.title=k[1];st.innerHTML=k[2];
 }
 let live=null;
+function progress(){
+  const p=document.getElementById('prog'),t=live&&live.timestamps,len=t?t.end-t.start:0;
+  p.hidden=!(len>0);
+  if(p.hidden)return;
+  const at=Math.min(len,Math.max(0,Date.now()-t.start)),f=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  document.getElementById('pnow').textContent=f(at);
+  document.getElementById('pend').textContent=f(len);
+  document.getElementById('pfill').style.width=(at/len*100)+'%';
+}
+setInterval(progress,500);
 function setLive(s){
   const n=document.getElementById('now');
-  live=s;n.classList.toggle('play',!!s);
+  live=s;n.classList.toggle('play',!!s);progress();
   if(s){n.setAttribute('role','button');n.tabIndex=0;n.setAttribute('aria-label','Open links for '+s.song)}
   else['role','tabindex','aria-label'].forEach(a=>n.removeAttribute(a));
 }
@@ -427,6 +440,13 @@ main.card h1::after{content:"";display:block;width:4.5rem;height:.7rem;margin:.7
 .now.play:hover,.now.play:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
 .sheet .in{margin:auto}
 
+.now{flex-direction:column;align-items:stretch;gap:10px}
+.nrow{display:flex;align-items:center;gap:16px}
+.prog{display:flex;align-items:center;gap:10px;padding:0 4px 0 10px;font:700 12px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.prog[hidden]{display:none}
+.prog .track{flex:1;height:12px;background:#fff;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+#pfill{height:100%;width:0;background:var(--c);transition:width .5s linear}
+
 /* social links */
 .links{filter:none!important}
 .links a{width:60px;height:60px;color:var(--ink)!important;background:#fff;border:var(--b);border-radius:16px;box-shadow:var(--sh-s);transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .15s}
@@ -501,6 +521,18 @@ body[data-tab="home"] .now{margin:clamp(12px,2.6vh,26px) 0 clamp(14px,3.2vh,32px
 body[data-tab="home"] .links a{width:clamp(46px,7vh,60px);height:clamp(46px,7vh,60px)}
 body[data-tab="home"] .links a svg{width:clamp(24px,3.8vh,30px);height:clamp(24px,3.8vh,30px)}
 body[data-tab="home"] .credit{margin-top:clamp(10px,2vh,18px)}
+@media (max-width:430px){
+  body[data-tab="home"] main.card{padding-left:12px;padding-right:12px}
+  .now{padding:12px}
+  .nrow{gap:10px}
+  .nrow #dav{width:56px!important;height:56px!important}
+  #dav>.pic,#dav>#dpic{width:56px!important;height:56px!important}
+  #dst{width:22px!important;height:22px!important}
+  .nrow #art{width:56px;height:56px}
+  .prog{padding:0}
+  body[data-tab="home"] .links{gap:10px!important}
+  body[data-tab="home"] .links a{width:46px;height:46px}
+}
 @media (max-height:520px){html[data-tab="home"],html[data-tab="home"] body{overflow-y:auto!important;height:auto}}
 </style>
 </body>
