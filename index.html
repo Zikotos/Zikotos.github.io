@@ -319,8 +319,8 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
   const draw=()=>{$m('bx').style.display=muted?'':'none';$m('bwaves').style.display=muted?'none':'';vol.style.setProperty('--p',vol.value+'%')};
   const apply=()=>{if(!ready)return;pl.setVolume(+vol.value);muted?pl.mute():pl.unMute()};
   window.onYouTubeIframeAPIReady=function(){
-    pl=new YT.Player('ytp',{height:'1',width:'1',videoId:'F43xVxjlT6E',playerVars:{controls:0,loop:1,playlist:'F43xVxjlT6E',playsinline:1},
-      events:{onReady:()=>{ready=true;apply();box.hidden=false;draw()},onStateChange:e=>{if(e.data===1)started=true}}});
+    pl=new YT.Player('ytp',{height:'1',width:'1',videoId:'MFzm0_Biy-4',playerVars:{controls:0,loop:1,playlist:'8YeoF2W6vrY,MFzm0_Biy-4',playsinline:1},
+      events:{onReady:()=>{ready=true;apply();box.hidden=false;draw()},onStateChange:e=>{if(e.data===1)started=true},onError:()=>pl.nextVideo()}});
   };
   const go=()=>{if(!ready||started)return;apply();pl.playVideo()};
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
@@ -404,7 +404,7 @@ function tab(){
   shown.classList.remove('enter');void shown.offsetWidth;shown.classList.add('enter');
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.hash==='#'+r));document.body.dataset.tab=r;document.documentElement.dataset.tab=r;
 }
-addEventListener('hashchange',tab);tab();
+addEventListener('hashchange',()=>{tab();scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))});tab();
 </script>
 <style id="paper-ink">
 /* ===== Paper and ink restyle (same look as Vampire Tools). Layout and positions are unchanged. ===== */
@@ -509,6 +509,16 @@ a.proj:hover{transform:translate(-3px,-3px);border-color:var(--ink);box-shadow:8
 .proj p{color:#2b2b2b}
 .proj .pt span{background:var(--c);color:var(--ink);border:2px solid var(--ink);font-weight:700}
 .pempty{color:var(--muted)}
+
+/* same tab bar position on Home, Music and Projects */
+#music,#projects{scroll-margin-top:100vh} /* stops #music / #projects links from scrolling past the tab bar */
+body{padding-top:clamp(12px,4.5vh,70px);gap:clamp(10px,2vh,18px)}
+
+@media (max-width:480px){
+  #tabs a{padding:8px 10px}
+  #bgm{left:8px!important}
+  #bmute{width:40px!important;height:40px!important}
+}
 
 /* ===== Home fits one screen: no scrolling up or down ===== */
 html[data-tab="home"],html[data-tab="home"] body{overflow:hidden!important;height:100dvh;min-height:0;overscroll-behavior:none}
