@@ -314,15 +314,18 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
 })();
 
 (function(){
-  const box=$m('bgm'),mute=$m('bmute'),vol=$m('bvol');let pl=null,ready=false,muted=false,started=false;
+  const box=$m('bgm'),mute=$m('bmute'),vol=$m('bvol');let pl=null,ready=false,muted=false,started=false,asked=false,k=0;
+  // Background song: WILLOW - Wait a Minute!  (same song, several uploads: if one refuses to play, the next is tried)
+  const SONG=['PiDu1NicbPs','EAXlaS0ufbY','a4fHmPEQH04','l1idjgrYu9Q'];
   try{const v=localStorage.getItem('vol');if(v!==null)vol.value=v;muted=localStorage.getItem('muted')==='1'}catch(e){}
   const draw=()=>{$m('bx').style.display=muted?'':'none';$m('bwaves').style.display=muted?'none':'';vol.style.setProperty('--p',vol.value+'%')};
   const apply=()=>{if(!ready)return;pl.setVolume(+vol.value);muted?pl.mute():pl.unMute()};
   window.onYouTubeIframeAPIReady=function(){
-    pl=new YT.Player('ytp',{height:'1',width:'1',videoId:'MFzm0_Biy-4',playerVars:{controls:0,loop:1,playlist:'8YeoF2W6vrY,MFzm0_Biy-4',playsinline:1},
-      events:{onReady:()=>{ready=true;apply();box.hidden=false;draw()},onStateChange:e=>{if(e.data===1)started=true},onError:()=>pl.nextVideo()}});
+    pl=new YT.Player('ytp',{height:'1',width:'1',videoId:SONG[0],playerVars:{controls:0,playsinline:1},
+      events:{onReady:()=>{ready=true;apply();box.hidden=false;draw()},onStateChange:e=>{if(e.data===1)started=true;if(e.data===0){pl.seekTo(0);pl.playVideo()}},
+        onError:()=>{if(++k>=SONG.length){toast('The background song could not load');return}started=false;pl.cueVideoById(SONG[k]);if(asked)pl.playVideo()}}});
   };
-  const go=()=>{if(!ready||started)return;apply();pl.playVideo()};
+  const go=()=>{if(!ready||started)return;asked=true;apply();pl.playVideo()};
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
   mute.onclick=()=>{muted=!muted;if(muted&&!vol.value)vol.value=35;apply();draw();try{localStorage.setItem('muted',muted?'1':'0')}catch(e){}};
   vol.oninput=()=>{if(muted&&+vol.value>0){muted=false;try{localStorage.setItem('muted','0')}catch(e){}}apply();draw();try{localStorage.setItem('vol',vol.value)}catch(e){}};
