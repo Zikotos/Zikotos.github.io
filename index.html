@@ -519,7 +519,14 @@ function list(k){
     return r}));
   document.querySelectorAll('.pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
 }
-document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>list(b.dataset.k));
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('on'))return;
+  list(b.dataset.k);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const x=b.dataset.k==='artists'?40:-40;
+  [...$m('list').children].forEach((r,i)=>r.animate([{opacity:0,transform:'translateX('+x+'px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,10)*55,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+  b.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
+});
 list('playlists');
 
 /* ===== YOUR PROJECTS: add one object per project =====
