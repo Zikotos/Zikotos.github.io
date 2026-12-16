@@ -274,6 +274,12 @@ body[data-tab="home"] .credit{margin-top:clamp(10px,2vh,18px)}
   body[data-tab="home"] .links a{width:46px;height:46px}
 }
 @media (max-height:520px){html[data-tab="home"],html[data-tab="home"] body{overflow-y:auto!important;height:auto}}
+
+/* ===== Phone fix: the sound control must never cover the tabs ===== */
+#bgm{pointer-events:none}
+#bmute{pointer-events:auto}
+@media (max-width:700px),(hover:none){#bgm .vw{display:none}}
+@media (max-width:420px){html body,html[data-tab] body{padding-top:62px!important}}
 </style>
 </head>
 <body data-tab="home">
@@ -454,8 +460,8 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
 
 (function(){
   const box=$m('bgm'),mute=$m('bmute'),vol=$m('bvol');let pl=null,ready=false,muted=false,started=false,asked=false,k=0;
-  // Background song: WILLOW - Wait a Minute!  (same song, several uploads: if one refuses to play, the next is tried)
-  const SONG=['PiDu1NicbPs','EAXlaS0ufbY','a4fHmPEQH04','l1idjgrYu9Q'];
+  // Background song: Limbo - Tired  (if the first upload refuses to play, the next is tried)
+  const SONG=['AayfyQLJSAY','2Wo0ct1W7kA'];
   const draw=()=>{$m('bx').style.display=muted?'':'none';$m('bwaves').style.display=muted?'none':'';vol.style.setProperty('--p',vol.value+'%')};
   const apply=()=>{if(!ready)return;pl.setVolume(+vol.value);muted?pl.mute():pl.unMute()};
   window.onYouTubeIframeAPIReady=function(){
