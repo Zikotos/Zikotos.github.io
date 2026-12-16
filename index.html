@@ -280,6 +280,8 @@ body[data-tab="home"] .credit{margin-top:clamp(10px,2vh,18px)}
 #bmute{pointer-events:auto}
 @media (max-width:700px),(hover:none){#bgm .vw{display:none}}
 @media (max-width:420px){html body,html[data-tab] body{padding-top:62px!important}}
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;border:0;background:rgba(243,238,227,.88);backdrop-filter:blur(6px);cursor:pointer}
+#gate span{background:#fff;color:#111;border:2.5px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111;padding:14px 26px;font:700 20px "Space Grotesk",system-ui,sans-serif}
 </style>
 </head>
 <body data-tab="home">
@@ -461,14 +463,17 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
 (function(){
   const box=$m('bgm'),mute=$m('bmute'),vol=$m('bvol');let pl=null,ready=false,muted=false,started=false,asked=false,k=0;
   // Background song: Limbo - Tired  (if the first upload refuses to play, the next is tried)
-  const SONG=['AayfyQLJSAY','2Wo0ct1W7kA'];
+  const SONG=['2Wo0ct1W7kA','WERP4PiIiT8'];
   const draw=()=>{$m('bx').style.display=muted?'':'none';$m('bwaves').style.display=muted?'none':'';vol.style.setProperty('--p',vol.value+'%')};
   const apply=()=>{if(!ready)return;pl.setVolume(+vol.value);muted?pl.mute():pl.unMute()};
   window.onYouTubeIframeAPIReady=function(){
     pl=new YT.Player('ytp',{height:'1',width:'1',videoId:SONG[0],playerVars:{controls:0,playsinline:1},
-      events:{onReady:()=>{ready=true;apply();box.hidden=false;draw()},onStateChange:e=>{if(e.data===1)started=true;if(e.data===0){pl.seekTo(0);pl.playVideo()}},
-        onError:()=>{if(++k>=SONG.length){toast('The background song could not load');return}started=false;pl.cueVideoById(SONG[k]);if(asked)pl.playVideo()}}});
+      events:{onReady:()=>{ready=true;apply();box.hidden=false;draw();go();setTimeout(gate,1500)},onStateChange:e=>{if(e.data===1){started=true;ungate()}if(e.data===0){pl.seekTo(0);pl.playVideo()}},
+        onError:()=>{if(++k>=SONG.length){ungate();toast(location.protocol==='file:'?'YouTube music does not play from a file. Open the site from its link':'The background song could not load');return}started=false;pl.cueVideoById(SONG[k]);if(asked)pl.playVideo()}}});
   };
+  let gt=null;
+  const ungate=()=>{if(gt){gt.remove();gt=null}};
+  const gate=()=>{if(started||gt||k>=SONG.length)return;gt=document.createElement('button');gt.id='gate';gt.type='button';gt.innerHTML='<span>Click to enter</span>';gt.onclick=()=>{go();ungate()};document.body.append(gt)};
   const go=()=>{if(!ready||started)return;asked=true;apply();pl.playVideo()};
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
   mute.onclick=()=>{muted=!muted;if(muted&&!vol.value)vol.value=30;apply();draw();};
