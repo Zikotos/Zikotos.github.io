@@ -275,21 +275,9 @@ body[data-tab="home"] .credit{margin-top:clamp(10px,2vh,18px)}
 }
 @media (max-height:520px){html[data-tab="home"],html[data-tab="home"] body{overflow-y:auto!important;height:auto}}
 
-/* ===== Phone fix: the sound control must never cover the tabs ===== */
-#bgm{pointer-events:none}
-#bmute{pointer-events:auto}
-@media (max-width:700px),(hover:none){#bgm .vw{display:none}}
-@media (max-width:420px){html body,html[data-tab] body{padding-top:62px!important}}
-#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;border:0;background:rgba(243,238,227,.88);backdrop-filter:blur(6px);cursor:pointer}
-#gate span{background:#fff;color:#111;border:2.5px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111;padding:14px 26px;font:700 20px "Space Grotesk",system-ui,sans-serif}
 </style>
 </head>
 <body data-tab="home">
-<div id="bgm" hidden>
-  <button id="bmute" aria-label="Mute or unmute music" title="Mute / unmute"><svg id="bico" viewBox="0 0 24 24"><path class="sp" d="M4 9v6h4l5 4V5L8 9z"/><g id="bwaves"><path d="M16 9a4.5 4.5 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></g><g id="bx" style="display:none"><path d="M16.5 9.5l5 5"/><path d="M21.5 9.5l-5 5"/></g></svg></button>
-  <div class="vw"><input id="bvol" type="range" min="0" max="100" value="30" autocomplete="off" aria-label="Volume"></div>
-</div>
-<div id="ytp"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <nav id="tabs"><a href="#home">Home</a><a href="#music">Music</a><a href="#projects">Projects</a></nav>
 <main class="box card">
@@ -460,27 +448,7 @@ $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d
   g.replaceChildren(...cells);mo.style.width=(Math.ceil(cells.length/7)*17)+'px';
 })();
 
-(function(){
-  const box=$m('bgm'),mute=$m('bmute'),vol=$m('bvol');let pl=null,ready=false,muted=false,started=false,asked=false,k=0;
-  // Background song: Limbo - Tired  (if the first upload refuses to play, the next is tried)
-  const SONG=['2Wo0ct1W7kA','WERP4PiIiT8'];
-  const draw=()=>{$m('bx').style.display=muted?'':'none';$m('bwaves').style.display=muted?'none':'';vol.style.setProperty('--p',vol.value+'%')};
-  const apply=()=>{if(!ready)return;pl.setVolume(+vol.value);muted?pl.mute():pl.unMute()};
-  window.onYouTubeIframeAPIReady=function(){
-    pl=new YT.Player('ytp',{height:'1',width:'1',videoId:SONG[0],playerVars:{controls:0,playsinline:1},
-      events:{onReady:()=>{ready=true;apply();box.hidden=false;draw();go();setTimeout(gate,1500)},onStateChange:e=>{if(e.data===1){started=true;ungate()}if(e.data===0){pl.seekTo(0);pl.playVideo()}},
-        onError:()=>{if(++k>=SONG.length){ungate();toast(location.protocol==='file:'?'YouTube music does not play from a file. Open the site from its link':'The background song could not load');return}started=false;pl.cueVideoById(SONG[k]);if(asked)pl.playVideo()}}});
-  };
-  let gt=null;
-  const ungate=()=>{if(gt){gt.remove();gt=null}};
-  const gate=()=>{if(started||gt||k>=SONG.length)return;gt=document.createElement('button');gt.id='gate';gt.type='button';gt.innerHTML='<span>Click to enter</span>';gt.onclick=()=>{go();ungate()};document.body.append(gt)};
-  const go=()=>{if(!ready||started)return;asked=true;apply();pl.playVideo()};
-  ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
-  mute.onclick=()=>{muted=!muted;if(muted&&!vol.value)vol.value=30;apply();draw();};
-  vol.oninput=()=>{if(muted&&+vol.value>0){muted=false;}apply();draw();};
-  draw();
-  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.async=true;sc.onerror=()=>{box.hidden=true};document.head.append(sc);
-})();
+
 
 const ICON={"spotify": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0m5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02m1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6s.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2m.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3\"/></svg>", "soundcloud": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.75.75 0 0 1 .452-.724s.75-.513 2.333-.513a5.36 5.36 0 0 1 2.763.755 5.43 5.43 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373M10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0M9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0m-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0m-1.647.77a26.1 26.1 0 0 1-.008 7.147.272.272 0 0 1-.542 0 28 28 0 0 1 0-7.147.275.275 0 0 1 .55 0m-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0m-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0\"/></svg>", "youtube": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z\"/></svg>"};
 document.body.append($m('sheet'));
