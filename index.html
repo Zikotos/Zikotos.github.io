@@ -285,6 +285,24 @@ body[data-tab="home"] .credit{margin-top:clamp(10px,2vh,18px)}
 .btns a#bsp:hover,.btns a#bsp:focus-visible,.btns a#bsp:active{background:#1db954!important;color:#fff!important}
 .btns a#bsc:hover,.btns a#bsc:focus-visible,.btns a#bsc:active{background:#ff5500!important;color:#fff!important}
 .btns a#byt:hover,.btns a#byt:focus-visible,.btns a#byt:active{background:#ff0000!important;color:#fff!important}
+
+/* ===== Playlist details ===== */
+.plsheet{position:fixed;inset:0;z-index:50;display:flex;padding:20px;overflow:auto;background:rgba(243,238,227,.94);backdrop-filter:blur(6px)}
+.plsheet[hidden]{display:none}
+.plcard{position:relative;margin:auto;width:100%;max-width:760px;display:grid;grid-template-columns:280px 1fr;gap:26px;padding:22px;background:#fff;color:#111;border:2.5px solid #111;border-radius:22px;box-shadow:8px 8px 0 #111;text-align:left}
+.plimg{aspect-ratio:1;width:100%;border:2.5px solid #111;border-radius:16px;background:#ddd center/cover;box-shadow:5px 5px 0 #111}
+.plbody{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pltag{background:#b8f35a;border:2px solid #111;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700}
+.plbody h3{font-size:34px;line-height:1.1;padding-right:40px}
+.plstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.plstats>div{border:2.5px solid #111;border-radius:14px;padding:10px 8px;background:#faf7f0;box-shadow:3px 3px 0 #111;display:flex;flex-direction:column;gap:6px;min-width:0}
+.plstats small{font-size:11px}
+.plstats b{font:700 16px "Space Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.plk{font-weight:700}
+.plbody p{margin-top:-8px;line-height:1.55}
+.btns a#plsp:hover,.btns a#plsp:focus-visible,.btns a#plsp:active{background:#1db954!important;color:#fff!important}
+.plx{position:absolute;top:12px;right:12px;z-index:1;width:42px;height:42px;background:#fff;color:#111;border:2.5px solid #111;border-radius:12px;box-shadow:3px 3px 0 #111;font-size:26px;cursor:pointer}
+@media (max-width:700px){.plsheet{padding:14px}.plcard{grid-template-columns:1fr;gap:18px;padding:16px;max-width:420px}.plimg{max-width:230px;margin:36px auto 0}.plbody h3{font-size:28px;padding:0}.plstats{gap:8px}.plstats>div{padding:8px 6px}.plstats small{font-size:10px}.plstats b{font-size:14px}}
 </style>
 </head>
 <body data-tab="home">
@@ -422,7 +440,7 @@ const songs=[
  {name:'Genesis',plays:3,by:'Grimes',note:'',img:IMG.genesis},
  {name:'Two Birds',plays:2,by:'Regina Spektor',note:'',img:IMG.birds}];
 const lists={
- playlists:[{name:'Golden Steak',url:'https://open.spotify.com/playlist/0VGazUvPG6Y0SN8nncZqrj',img:IMG.steak,plays:'~18',time:'~420'},{name:'Chill Nah',priv:1,img:IMG.cd,plays:'~14',time:'~330'},{name:'AJZS',url:'https://open.spotify.com/playlist/0wKmDt9mddGmx3l2bQlCWX',img:IMG.terrace,plays:'~12',time:'~280'},{name:'peak',url:'https://open.spotify.com/playlist/4e2VdxGM2rehFIYJKsNfM2',img:IMG.peak,plays:'~9',time:'~200'},{name:'Revenge',priv:1,img:IMG.painting,plays:'~7',time:'~150'}],
+ playlists:[{name:'Golden Steak',made:'June 2026',year:'~115',story:'A playlist I made with members of my family. Good, clean songs with summer vibes and that holiday feeling.',url:'https://open.spotify.com/playlist/0VGazUvPG6Y0SN8nncZqrj',img:IMG.steak,plays:'~18',time:'~420'},{name:'Chill Nah',made:'Aug 2026',year:'~55',story:'A private playlist. These are more personal songs, the kind that are very me.',priv:1,img:IMG.cd,plays:'~14',time:'~330'},{name:'AJZS',made:'Oct 2026',year:'~25',story:'A playlist I made with members of my family. Good, clean songs with summer vibes and that holiday feeling.',url:'https://open.spotify.com/playlist/0wKmDt9mddGmx3l2bQlCWX',img:IMG.terrace,plays:'~12',time:'~280'},{name:'peak',made:'Oct 2026',year:'~22',story:'A playlist I made with my friend Anna.',url:'https://open.spotify.com/playlist/4e2VdxGM2rehFIYJKsNfM2',img:IMG.peak,plays:'~9',time:'~200'},{name:'Revenge',made:'July 2026',year:'~35',story:'A private playlist. These are more personal songs, the kind that are very me.',priv:1,img:IMG.painting,plays:'~7',time:'~150'}],
  artists:[{name:'Central Cee',id:'5H4yInM5zmHqpKIoMNAx4r',plays:'~143',img:IMG.ar1},{name:'Dave',id:'6Ip8FS7vWT1uKkJSweANQK',plays:'~128',img:IMG.ar2},{name:'Lil Nas X',id:'7jVv8c5Fj3E9VhNjxT4snq',plays:'~97',img:IMG.ar3},{name:'Doja Cat',id:'5cj0lLjcoR7YOSnhnX0Po5',plays:'~84',img:IMG.ar4},{name:'Travis Scott',id:'0Y5tJX1MQlPlqiwlOH1tJY',plays:'~66',img:IMG.ar5},{name:'Tyla',id:'3SozjO3Lat463tQICI9LcE',plays:'~51',img:IMG.ar6},{name:'Lana Del Rey',id:'00FQb4jTyendYWaN8pK0wa',plays:'~39',img:IMG.ar7},{name:'Ice Spice',id:'3LZZPxNDGDFVSIPqf4JuEf',plays:'~27',img:IMG.ar8},{name:'Ariana Grande',id:'66CXWjxzNUsdJxJ2JdwvnR',plays:'~18',img:IMG.ar9},{name:'Ravyn Lenae',id:'5RTLRtXjbXI2lSXc6jxlAz',plays:'~9',img:IMG.ar10}]};
 const $m=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
@@ -513,9 +531,9 @@ async function hiRes(x,a){
   }catch(e){}
 }
 function list(k){
-  $m('list').replaceChildren(...lists[k].map((x,i)=>{const r=el('a','row link'),t=el('div','t');if(x.priv){r.setAttribute('role','button');r.tabIndex=0;r.onclick=e=>{e.preventDefault();toast('This playlist is private')};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toast('This playlist is private')}}}else{r.href=x.url||(x.id?'https://open.spotify.com/artist/'+x.id:'https://open.spotify.com/search/'+encodeURIComponent(x.name));r.target='_blank';r.rel='noopener'}t.append(el('b','',x.name));const a=art(x.img);if(k==='artists'){a.classList.add('ini');if(!x.img)a.textContent=x.name.split(' ').map(w=>w[0]).join('').slice(0,2)}r.append(el('span','',i+1),a,t);
+  $m('list').replaceChildren(...lists[k].map((x,i)=>{const r=el('a','row link'),t=el('div','t');if(k==='playlists'){r.setAttribute('role','button');r.tabIndex=0;r.setAttribute('aria-haspopup','dialog');r.onclick=()=>openList(x,r);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openList(x,r)}}}else{r.href=x.url||(x.id?'https://open.spotify.com/artist/'+x.id:'https://open.spotify.com/search/'+encodeURIComponent(x.name));r.target='_blank';r.rel='noopener'}t.append(el('b','',x.name));const a=art(x.img);if(k==='artists'){a.classList.add('ini');if(!x.img)a.textContent=x.name.split(' ').map(w=>w[0]).join('').slice(0,2)}r.append(el('span','',i+1),a,t);
     if(k==='playlists'||x.plays){const n=el('div','nums');n.append(el('b','',(x.plays||'–')+' plays'),el('small','',x.time?x.time+' min / month':'this month'));r.append(n)}
-    const g=el('span','go2','↗');if(x.priv)g.style.visibility='hidden';r.append(g);
+    const g=el('span','go2','↗');r.append(g);
     return r}));
   document.querySelectorAll('.pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
 }
@@ -527,6 +545,39 @@ document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{
   [...$m('list').children].forEach((r,i)=>r.animate([{opacity:0,transform:'translateX('+x+'px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,10)*55,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
   b.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
 });
+let plRow=null,plBusy=false;
+const plBox=el('div','plsheet');plBox.hidden=true;
+plBox.innerHTML='<div class="plcard" role="dialog" aria-modal="true" aria-labelledby="plname"><button class="plx" aria-label="Close">×</button><div class="plimg"></div><div class="plbody"><span class="pltag"></span><h3 id="plname"></h3><div class="plstats"><div><small>Created</small><b data-f="made"></b></div><div><small>Plays / month</small><b data-f="plays"></b></div><div><small>Plays / year</small><b data-f="year"></b></div></div><small class="plk">The story</small><p></p><div class="btns"><a class="plgo" id="plsp" target="_blank" rel="noopener"></a></div></div></div>';
+document.body.append(plBox);
+const plCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openList(x,row){
+  plRow=row;plBusy=false;const q=c=>plBox.querySelector(c);
+  q('.plimg').style.backgroundImage='url("'+x.img+'")';
+  q('.pltag').textContent=x.priv?'Private playlist':'Public playlist';
+  q('#plname').textContent=x.name;q('p').textContent=x.story||'';
+  ['made','plays','year'].forEach(f=>q('[data-f='+f+']').textContent=x[f]||'—');
+  const g=q('.plgo');g.parentNode.style.display=x.priv?'none':'';g.innerHTML=ICON.spotify;g.append(document.createTextNode('Spotify'));if(x.url)g.href=x.url;else g.removeAttribute('href');
+  plBox.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  plBox.hidden=false;plBox.scrollTop=0;q('.plx').focus();
+  if(plCalm())return;
+  const o={duration:460,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'};
+  plBox.animate([{opacity:0},{opacity:1}],{duration:260});
+  q('.plcard').animate([{opacity:0,transform:'translateY(40px) scale(.92)'},{opacity:1,transform:'none'}],o);
+  [...q('.plbody').children].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],Object.assign({},o,{delay:120+i*55})));
+}
+function closeList(){
+  if(plBox.hidden||plBusy)return;
+  const done=()=>{plBox.hidden=true;plBox.getAnimations({subtree:true}).forEach(a=>a.cancel());plBusy=false;if(plRow)plRow.focus({preventScroll:true})};
+  if(plCalm())return done();
+  plBusy=true;
+  plBox.querySelector('.plcard').animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(30px) scale(.94)'}],{duration:240,fill:'forwards'});
+  const a=plBox.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});
+  a.finished.then(done,()=>{});
+}
+plBox.querySelector('.plx').onclick=closeList;
+plBox.addEventListener('click',e=>{if(e.target===plBox)closeList()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeList()});
+addEventListener('hashchange',closeList);
 list('playlists');
 
 /* ===== YOUR PROJECTS: add one object per project =====
