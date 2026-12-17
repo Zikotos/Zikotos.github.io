@@ -643,7 +643,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$m('sheet').hidden)closeList
 addEventListener('hashchange',closeList);
 const plBack=el('button','','← Back to playlist');plBack.id='plback';plBack.type='button';plBack.hidden=true;
 $m('sheet').append(plBack);
-plBack.onclick=closeSong;
+plBack.onclick=()=>{
+  if(sheetClosing||$m('sheet').hidden)return;
+  const tile=lastTile;closeSong();
+  if(plCalm()||plBox.hidden)return;
+  const e='cubic-bezier(.22,1,.36,1)',go=(n,k,o)=>n.animate(k,Object.assign({easing:e,fill:'backwards'},o));
+  go(plBox.querySelector('.plcv'),[{opacity:0,transform:'translateX(-60px) scale(.9)'},{opacity:1,transform:'none'}],{duration:520,delay:120});
+  [...plBox.querySelector('.plbody').children].forEach((n,i)=>go(n,[{opacity:0,transform:'translateX(-32px)'},{opacity:1,transform:'none'}],{duration:450,delay:190+i*55}));
+  [...plBox.querySelectorAll('.plsong')].forEach((n,i)=>{
+    go(n,[{opacity:0,transform:'translateX(-26px) scale(.7)'},{opacity:1,transform:'none'}],{duration:420,delay:230+i*70});
+    if(n===tile)n.animate([{scale:'1'},{scale:'1.22',offset:.45},{scale:'1'}],{duration:520,delay:720,easing:e});
+  });
+};
 new MutationObserver(()=>{if(!$m('sheet').hidden)plBack.hidden=!(lastTile&&lastTile.classList&&lastTile.classList.contains('plsong'))}).observe($m('sheet'),{attributes:true,attributeFilter:['hidden']});
 $m('mclose').addEventListener('click',()=>{if(!plBox.hidden)closeList()});
 list('playlists');
