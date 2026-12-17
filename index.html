@@ -305,6 +305,11 @@ body[data-tab="home"] .credit{margin-top:clamp(10px,2vh,18px)}
 .btns a#plsp:hover,.btns a#plsp:focus-visible,.btns a#plsp:active{background:#1db954!important;color:#fff!important}
 .plx{position:absolute;top:12px;right:12px;z-index:1;width:42px;height:42px;background:#fff;color:#111;border:2.5px solid #111;border-radius:12px;box-shadow:3px 3px 0 #111;font-size:26px;cursor:pointer}
 @media (max-width:700px){.plsheet{padding:14px}.plcard{grid-template-columns:1fr;gap:18px;padding:16px;max-width:420px}.plimg{max-width:230px;margin:36px auto 0}.plbody h3{font-size:28px;padding:0}.plstats{gap:8px}.plstats>div{padding:8px 6px}.plstats small{font-size:10px}.plstats b{font-size:14px}}
+
+#mclose,.plx{position:fixed!important;top:16px!important;right:16px!important;left:auto!important;bottom:auto!important;width:44px!important;height:44px!important;margin:0!important;padding:0!important;z-index:70}
+#plback{display:block;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;background:#fff;color:var(--ink);border:var(--b);border-radius:12px;box-shadow:var(--sh-s);padding:9px 14px;font:700 15px "Space Grotesk",system-ui,sans-serif;cursor:pointer;transition:background-color .15s}
+#plback[hidden]{display:none}
+#plback:hover,#plback:focus-visible{background:var(--lime)}
 </style>
 </head>
 <body data-tab="home">
@@ -636,6 +641,11 @@ plBox.querySelector('.plx').onclick=closeList;
 plBox.addEventListener('click',e=>{if(e.target===plBox||e.target.classList.contains('in'))closeList()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$m('sheet').hidden)closeList()});
 addEventListener('hashchange',closeList);
+const plBack=el('button','','← Back to playlist');plBack.id='plback';plBack.type='button';plBack.hidden=true;
+$m('sheet').append(plBack);
+plBack.onclick=closeSong;
+new MutationObserver(()=>{if(!$m('sheet').hidden)plBack.hidden=!(lastTile&&lastTile.classList&&lastTile.classList.contains('plsong'))}).observe($m('sheet'),{attributes:true,attributeFilter:['hidden']});
+$m('mclose').addEventListener('click',()=>{if(!plBox.hidden)closeList()});
 list('playlists');
 
 /* ===== YOUR PROJECTS: add one object per project =====
