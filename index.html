@@ -138,8 +138,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(data:im
   </style>
 <style id="paper-ink">
 /* ===== Paper and ink restyle (same look as Vampire Tools). Layout and positions are unchanged. ===== */
-:root{--paper:#f3eee3;--ink:#111;--soft:#faf7f0;--muted:#5f5a50;--c:#ff6b6b;--lime:#d7ff5a;--bad:#e03131;--b:2.5px solid #111;--sh:5px 5px 0 #111;--sh-s:3px 3px 0 #111;--mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1)}
-body[data-tab="home"]{--c:#ff6b6b}body[data-tab="music"]{--c:#b8f35a}body[data-tab="projects"]{--c:#c9a7ff}
+:root{--paper:#f3eee3;--ink:#111;--soft:#faf7f0;--muted:#5f5a50;--c:#ff6b6b;--lime:#d1d1d6;--bad:#e03131;--b:2.5px solid #111;--sh:5px 5px 0 #111;--sh-s:3px 3px 0 #111;--mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+body[data-tab="home"]{--c:#ff6b6b}body[data-tab="music"]{--c:#8e8e93}body[data-tab="projects"]{--c:#c9a7ff}
 body{background:var(--paper) radial-gradient(rgba(17,17,17,.16) 1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
 body::before{display:none!important;content:none!important}
 small{color:var(--muted)}
@@ -199,7 +199,7 @@ main.card h1::after{content:"";display:block;width:4.5rem;height:.7rem;margin:.7
 .hero{background:var(--c);color:var(--ink);border:var(--b);border-radius:20px;box-shadow:var(--sh)}
 .hero small{color:#2b2b2b!important}
 .hero .art{border:var(--b)}
-#music>.row{background:#c9a7ff!important;border:var(--b)!important;box-shadow:var(--sh-s);color:var(--ink)}
+#music>.row{background:var(--surface,#fff)!important;border:var(--b)!important;box-shadow:var(--sh-s);color:var(--ink)}
 .art{border:var(--b);border-radius:14px;background-color:#ddd}
 .row{background:#fff;border:var(--b);border-radius:16px;box-shadow:var(--sh-s);color:var(--ink)}
 .row.link:hover,.row.link:focus-visible{background:var(--lime);border-color:var(--ink);transform:translate(-1px,-1px)}
@@ -311,6 +311,57 @@ body[data-tab="home"] .credit{margin-top:clamp(10px,2vh,18px)}
 #plback[hidden]{display:none}
 #plback:hover,#plback:focus-visible{background:var(--lime)}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style id="studio">
+:root{--paper:#fff;--soft:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#1d1d1f17;--glass:#ffffffb8;--c:#0071e3!important;--lime:#f5f5f7;--b:1px solid var(--line);--sh:0 24px 60px -28px #0003;--sh-s:0 8px 24px -14px #0003;--mono:Inter,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--amb:none}
+body{background:var(--paper);font-family:Inter,system-ui,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
+body::after{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:var(--amb) center/cover,radial-gradient(40% 35% at 30% 30%,#b9d6ff,transparent),radial-gradient(35% 35% at 72% 65%,#e4d4ff,transparent);filter:blur(90px) saturate(1.6);opacity:.38;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4vmax,-3vmax,0) rotate(8deg)}}
+h1,h2,h3{letter-spacing:-.04em}
+#tabs,#toast{background:var(--glass);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);border:var(--b);border-radius:99px;box-shadow:var(--sh-s);color:var(--ink)}
+#tabs a,#tabs a:hover,#tabs a.on{border:0;border-radius:99px;font-weight:500}
+#tabs a:hover{background:var(--line)}#tabs a.on{background:var(--ink);color:var(--paper)}
+.box,.cal,.row,.proj,.hero,.now{background:var(--glass);border:var(--b);box-shadow:var(--sh)}
+.row{box-shadow:none;border-radius:16px}.cal,.hero,.proj{border-radius:28px}
+.proj .pb{background:none}.proj .pv{border:0}.proj p{color:var(--muted)}
+a.proj{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+a.proj:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px #0005;border-color:var(--line)}
+.proj .pv{transition:scale .8s var(--ease)}a.proj:hover .pv{scale:1.04}.proj{overflow:hidden}
+.row.link:hover,.row.link:focus-visible,.btns a:hover,.pick button:hover{background:var(--soft);box-shadow:var(--sh-s);border-color:var(--line)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.hero small{color:var(--muted)!important}.hero b{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em}
+.pic,.art,.hero .art,#art,.disc{border:0}
+.sheet{background:var(--glass);backdrop-filter:blur(40px) saturate(1.8);animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.enter{animation:enter .8s var(--ease)}@keyframes enter{from{opacity:0;transform:translateY(20px)}}
+:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+main.card{border-radius:40px}
+main.card h1{font-size:clamp(52px,10vw,104px);font-weight:750;letter-spacing:-.06em;line-height:1;margin:20px 0 0}
+main.card h1::after{display:none}
+main.card>.pic{box-shadow:0 20px 50px -18px #0006;animation:enter 1s var(--ease)}
+main.card>*{animation:enter .9s var(--ease) backwards}
+main.card>:nth-child(2){animation-delay:.08s}main.card>:nth-child(3){animation-delay:.16s}main.card>:nth-child(4){animation-delay:.24s}
+.links a{background:var(--paper);border:var(--b);border-radius:18px;box-shadow:var(--sh-s);transition:transform .4s var(--ease),background .3s}
+.links a:hover,.links a:focus-visible{background:var(--ink);color:var(--paper);transform:translateY(-4px)}
+.links a:active{transform:scale(.95)}
+#dst{border-color:var(--paper)!important;outline:0}#pfill{background:var(--ink)}
+@supports (animation-timeline:view()){#music>.row,#music h2,.cal,.proj{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes rise{from{opacity:0;translate:0 28px}}
+@media(prefers-color-scheme:dark){:root{--paper:#111113;--soft:#2a2a2e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#ffffff1c;--glass:#1c1c1fb8;--lime:#2a2a2e;color-scheme:dark}body::after{opacity:.22}.go svg{stroke:var(--ink)}.go,#bmute .vw{background:var(--soft)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="fixes">
+:root{--surface:#fff;--g0:#e8e8ed;--g1:#c7c7cc;--g2:#8e8e93;--g3:#636366;--g4:#2c2c2e}
+body[data-tab]{--c:#8e8e93;--lime:var(--soft)}
+#tabs,.box,.prog .track,.links a,#bmute,#bgm .vw,.row,.go,.pick button,.cal,.pill,.btns a,#mclose,.proj,.proj .pb,.plsong,.plinfo>div,.plx,.plx,#plback{background-color:var(--surface)}
+.pill,.btns a,.plinfo div,.plstat{background:var(--surface);color:var(--ink)}
+.pill *,.plinfo div *{color:var(--ink)}
+#mclose,.plx{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:50%!important;box-shadow:var(--sh-s)!important;font:400 28px/1 system-ui,sans-serif!important}
+#tabs a.on{background:var(--ink);color:var(--paper)}
+main.card h1{font-size:50px;margin-top:10px;margin-bottom:23px;letter-spacing:-.03em}
+main.card h1::after{display:none}
+@media(prefers-color-scheme:dark){:root{--surface:#2a2a2e;--g0:#2a2a2e;--g1:#48484a;--g2:#77777c;--g3:#aeaeb2;--g4:#f5f5f7}}
+</style>
 </head>
 <body data-tab="home">
 <div id="toast" role="status" aria-live="polite"></div>
@@ -402,8 +453,8 @@ spotify();setInterval(spotify,10000);
 <section id="music" class="box" hidden>
   <h1 style="margin:0;font-size:36px;display:flex;justify-content:space-between;align-items:center">music</h1>
   <div class="hero" style="margin-top:16px"><div class="art" id="heroart"></div><div><small style="color:#c9c6ff">Your top song</small><b>Cry</b><span>Cigarettes After Sex</span></div></div>
-  <h2>Minutes listened</h2>
-  <div class="row" style="background:linear-gradient(120deg,#5b52e8,#1a1740 75%,#0d0c1f);border:0"><b style="font-size:30px">17,054</b><span>minutes listened</span></div>
+  <h2>Minutes listened this month</h2>
+  <div class="row"><b style="font-size:30px">4,503</b><span>minutes listened this month</span></div>
   <h2>Top songs</h2>
   <div class="wrapx"><button class="go l" id="gl" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tiles" id="tops"></div><button class="go r" id="gr" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <h2>My top lists</h2>
@@ -412,7 +463,7 @@ spotify();setInterval(spotify,10000);
   <h2>Listening Calendar</h2>
   <div class="cal"><small>based on number of streams · last 6 months</small><div class="cscroll"><div id="cmon"></div><div id="cgrid"></div></div>
   <p id="cinfo" class="cinfo">Click a square to see the day</p>
-  <div class="clegend"><small>Less</small><i style="background:#e9e3d3"></i><i style="background:#d3f58f"></i><i style="background:#a8e04a"></i><i style="background:#5fbf2a"></i><i style="background:#1f7a1f"></i><small>More</small></div></div>
+  <div class="clegend"><small>Less</small><i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i><small>More</small></div></div>
   <p style="margin-top:16px"><small>Stats from my Spotify listening summary; playlist numbers are approximate. Cover art belongs to the artists.</small></p>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Song details" hidden>
     <button id="mclose" aria-label="Close">×</button>
@@ -456,7 +507,7 @@ $m('heroart').style.backgroundImage='url("'+IMG.cry+'")';
 $m('tops').replaceChildren(...songs.map((x,i)=>{const d=el('div'),a=art(x.img);d.append(a,el('b','',(i+1)+'. '+x.name),el('small','',x.by),el('small','',x.note));d.querySelectorAll('small').forEach(s=>s.style.display='block');d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>openSong(x,d);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSong(x,d)}};return d}));
 
 (function(){
-  const C=['#e9e3d3','#d3f58f','#a8e04a','#5fbf2a','#1f7a1f'],now=new Date();now.setHours(12,0,0,0);
+  const C=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'],now=new Date();now.setHours(12,0,0,0);
   const start=new Date(now);start.setDate(start.getDate()-182);start.setDate(start.getDate()-start.getDay());
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const g=$m('cgrid'),mo=$m('cmon'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -694,6 +745,38 @@ function tab(){
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.hash==='#'+r));document.body.dataset.tab=r;document.documentElement.dataset.tab=r;
 }
 addEventListener('hashchange',()=>{tab();scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))});tab();
+</script>
+<script>
+(()=>{const a=document.getElementById('art');if(!a)return;
+const f=()=>document.documentElement.style.setProperty('--amb',!a.hidden&&a.src?'url("'+a.src+'")':'none');
+new MutationObserver(f).observe(a,{attributes:true,attributeFilter:['src','hidden']});f()})();
+</script>
+<style>
+#tabs a{position:relative;z-index:1;transition:color .3s}
+#tabs a.on,#tabs a.on:hover{background:transparent!important;border-color:transparent}
+#slime{position:absolute;left:0;top:0;background:var(--ink);border-radius:99px;pointer-events:none}
+</style>
+<script>
+(()=>{const n=document.getElementById('tabs'),s=document.createElement('span');
+s.id='slime';s.setAttribute('aria-hidden','true');n.prepend(s);
+if(getComputedStyle(n).position==='static')n.style.position='relative';
+let last,anim;
+const move=go=>{const a=n.querySelector('a.on');if(!a)return;
+const to={left:a.offsetLeft,width:a.offsetWidth},from=last;last=to;
+Object.assign(s.style,{left:to.left+'px',width:to.width+'px',top:a.offsetTop+'px',height:a.offsetHeight+'px'});
+if(!go||!from||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const l=Math.min(from.left,to.left),w=Math.max(from.left+from.width,to.left+to.width)-l,
+k=(x,width,t,offset)=>({left:x+'px',width:width+'px',transform:t,offset});
+anim&&anim.cancel();
+anim=s.animate([
+k(from.left,from.width,'none',0),
+k(l,w,'translateY(-12px) scaleY(.6)',.38),
+k(to.left-5,to.width+10,'translateY(-4px) scaleY(1.14)',.66),
+k(to.left+3,to.width-6,'translateY(2px) scaleY(.9)',.83),
+k(to.left,to.width,'none',1)],{duration:700,easing:'ease-in-out'})};
+new MutationObserver(()=>move(true)).observe(document.body,{attributes:true,attributeFilter:['data-tab']});
+new ResizeObserver(()=>{if(!anim||anim.playState!=='running')move(false)}).observe(n);
+move(false)})();
 </script>
 </body>
 </html>
