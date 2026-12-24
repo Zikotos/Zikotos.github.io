@@ -931,5 +931,19 @@ move(false)})();
 #mclose::before,#mclose::after,.plx::before,.plx::after{content:""!important;position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;border-radius:2px;background:var(--ink);transform:rotate(45deg)}
 #mclose::after,.plx::after{transform:rotate(-45deg)}
 </style>
+<style>/*mobile-fix*/
+html,body{overflow-x:hidden;overflow-x:clip}
+@media (max-width:700px),(hover:none){
+html body .links{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:clamp(6px,2.5vw,14px)!important;width:100%;max-width:100%}
+html body .links a{flex:0 1 52px!important;min-width:0!important;width:auto!important;height:auto!important;aspect-ratio:1}
+html body .links a svg{width:55%!important;height:55%!important}
+}
+@media (hover:none) and (pointer:coarse){
+html body .links a[aria-label="Instagram"]{background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7) border-box!important;color:#fff!important}
+html body .links a[aria-label="GitHub"]{background:#24292f!important;color:#fff!important}
+html body .links a[aria-label="Roblox"]{background:#6b7280!important;color:#fff!important}
+html body .links a[aria-label="Discord"]{background:#5865f2!important;color:#fff!important}
+html body .links a[aria-label="Spotify"]{background:#1db954!important;color:#fff!important}
+}</style>
 </body>
 </html>
