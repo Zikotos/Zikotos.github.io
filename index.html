@@ -543,6 +543,7 @@ function show(){
   q('artist').textContent=live?(live.artist||'').replace(/;/g,','):offline?'Spotify status unavailable':'Nothing playing on Spotify';
   const src=live&&live.album_art_url,art=q('art');
   art.hidden=!src;if(src&&art.getAttribute('src')!==src)art.src=src;
+  document.querySelector('.pcover .disc').style.display=src?'none':'';
   q('pplay').innerHTML=live?PAUSE:PLAY;
   const top=document.querySelector('#now .ptop');
   document.getElementById('now').style.cursor=live?'pointer':'';
